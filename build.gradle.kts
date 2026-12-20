@@ -1,20 +1,20 @@
 plugins {
-    kotlin("jvm") version "2.1.10"
+    kotlin("jvm") version "2.3.21"
     `maven-publish`
 }
 
 group = "com.github.DivyansPathak"
-version = "1.0.5" // Bumped to 1.0.5
+version = "1.1.2" // Bumped to 1.0.5
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation("io.ktor:ktor-client-core:2.3.8")
-    implementation("io.ktor:ktor-client-cio:2.3.8")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2")
+    implementation("io.ktor:ktor-client-core:3.6.3")
+    implementation("io.ktor:ktor-client-cio:3.6.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
 
     testImplementation(kotlin("test"))
 }
@@ -43,7 +43,7 @@ publishing {
 
             groupId = "com.github.DivyansPathak"
             artifactId = "ytmusic-engine-kotlin"
-            version = "1.0.5"
+            version = "1.1.2"
         }
     }
 }
