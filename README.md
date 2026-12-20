@@ -3,8 +3,8 @@
 ![Version](https://img.shields.io/github/v/release/DivyansPathak/ytmusic-engine-kotlin)
 ![GitHub Release Date](https://img.shields.io/github/release-date/DivyansPathak/ytmusic-engine-kotlin)
 ![License](https://img.shields.io/github/license/DivyansPathak/ytmusic-engine-kotlin)
-![Kotlin](https://img.shields.io/badge/Kotlin-2.1.10-7F52FF.svg?logo=kotlin)
-![Ktor](https://img.shields.io/badge/Ktor-2.3.8-087CFA.svg?logo=ktor)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.3.21-7F52FF.svg?logo=kotlin)
+![Ktor](https://img.shields.io/badge/Ktor-3.6.3-087CFA.svg?logo=ktor)
 
 A lightweight, fully asynchronous Kotlin library for interacting with the **YouTube Music InnerTube API**.
 
@@ -28,11 +28,11 @@ Built from the ground up for Android and JVM applications, **YouTubeMusic KtEngi
 
 ## 🛠 Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Language | Kotlin (JVM Toolchain 19) |
-| Networking | Ktor Client (CIO) |
-| Concurrency | Kotlinx Coroutines |
+| Component | Technology                 |
+|-----------|----------------------------|
+| Language | Kotlin (JVM Toolchain 17)  |
+| Networking | Ktor Client (CIO)          |
+| Concurrency | Kotlinx Coroutines         |
 | Serialization | Kotlinx Serialization JSON |
 
 ---
