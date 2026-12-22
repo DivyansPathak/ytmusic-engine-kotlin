@@ -1,14 +1,104 @@
 package parser.artist
 
+
 import utils.extractThumbnail
 import utils.findNodes
 import kotlinx.serialization.json.*
 import model.ArtistRef
 import model.ArtistTopSong
+import model.BrowseEndpoint // Changed or Updated
 import model.Track
 import utils.durationToSeconds
 
+// Changed or Updated
+data class TopSongsSection(
+    val songs: List<Track>,
+    val showAllEndpoint: BrowseEndpoint?
+)
+
 object ArtistTopSongsParser {
+
+    // Changed or Updated
+    fun parseSection(
+        root: JsonElement
+    ): TopSongsSection {
+
+        val songs = parse(root)
+
+        val topSongsShelf =
+            findNodes(
+                root,
+                "musicShelfRenderer"
+            ).firstOrNull { shelf ->
+
+                val title =
+                    shelf["title"]
+                        ?.jsonObject
+                        ?.get("runs")
+                        ?.jsonArray
+                        ?.firstOrNull()
+                        ?.jsonObject
+                        ?.get("text")
+                        ?.jsonPrimitive
+                        ?.content
+
+                title.equals("Top songs", ignoreCase = true) ||
+                        title.equals("Songs", ignoreCase = true)
+            }
+
+        val browseObj =
+            topSongsShelf?.let { shelf ->
+                shelf["bottomEndpoint"]
+                    ?.jsonObject
+                    ?.get("browseEndpoint")
+                    ?.jsonObject
+                    ?: shelf["bottomButton"]
+                        ?.jsonObject
+                        ?.get("buttonRenderer")
+                        ?.jsonObject
+                        ?.get("navigationEndpoint")
+                        ?.jsonObject
+                        ?.get("browseEndpoint")
+                        ?.jsonObject
+                    ?: shelf["title"]
+                        ?.jsonObject
+                        ?.get("runs")
+                        ?.jsonArray
+                        ?.firstOrNull()
+                        ?.jsonObject
+                        ?.get("navigationEndpoint")
+                        ?.jsonObject
+                        ?.get("browseEndpoint")
+                        ?.jsonObject
+            }
+
+        val browseId =
+            browseObj
+                ?.get("browseId")
+                ?.jsonPrimitive
+                ?.content
+
+        val params =
+            browseObj
+                ?.get("params")
+                ?.jsonPrimitive
+                ?.content
+
+        val endpoint =
+            if (browseId != null) {
+                BrowseEndpoint(
+                    browseId = browseId,
+                    params = params
+                )
+            } else {
+                null
+            }
+
+        return TopSongsSection(
+            songs = songs,
+            showAllEndpoint = endpoint
+        )
+    }
 
     fun parse(
         root: JsonElement
@@ -141,9 +231,9 @@ object ArtistTopSongsParser {
                         ?.get("text")
                         ?.jsonPrimitive
                         ?.content
-// -------------------------
-// Duration
-// -------------------------
+                // -------------------------
+                // Duration
+                // -------------------------
 
                 val duration =
                     node["fixedColumns"]

@@ -1,9 +1,7 @@
 import kotlinx.coroutines.runBlocking
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import network.InnerTubeClient
 import repository.YoutubeMusicRepository
+
 
 fun main() = runBlocking {
 
@@ -26,18 +24,18 @@ fun main() = runBlocking {
     // SEARCH SONGS
     // =========================================================
 
-    val songs =
-        repository.searchSongs(
-            "ajeeb dastan hai ye"
-        )
-
-    println(
-        "\n========== SEARCH SONGS =========="
-    )
-
-    songs.take(5).forEach {
-        println(it)
-    }
+//    val songsearch =
+//        repository.searchSongs(
+//            "Tera mera rishta"
+//        )
+//
+//    println(
+//        "\n========== SEARCH SONGS =========="
+//    )
+//
+//    songsearch.take(5).forEach {
+//        println(it)
+//    }
 
 
     // =========================================================
@@ -109,7 +107,7 @@ fun main() = runBlocking {
 // RADIO
 // =========================================================
 
-// val songs = repository.searchSongs("Believer")
+// val songs = repository.searchSongs("tera mera rista")
 //
 // val queue = repository.radio(
 //     songs.first().videoId
@@ -128,57 +126,105 @@ fun main() = runBlocking {
     // SEARCH ARTISTS
     // =========================================================
 
-//    val artists =
-//        repository.searchArtists(
-//            "Eminem"
-//        )
-//
-//    println(
-//        "\n========== SEARCH ARTISTS =========="
-//    )
-//
-//    artists.take(5).forEach {
-//        println(it)
-//    }
+    val artists =
+        repository.searchArtists(
+            "Arijit Singh"
+        )
 
-    // =========================================================
-    // ARTIST PAGE
-    // =========================================================
+    println(
+        "\n========== SEARCH ARTISTS =========="
+    )
 
-//    val artistPage =
-//        repository.artistPage(
-//            "UCDxKh1gFWeYsqePvgVzmPoQ"
-//        )
-//
-//    println(
-//        "\n========== ARTIST PAGE =========="
-//    )
-//
-//    println(artistPage)
-//
-//    println(
-//        "Top Songs : ${artistPage.topSongs.size}"
-//    )
-//
-//    println(
-//        "Albums : ${artistPage.albums.size}"
-//    )
-//
-//    println(
-//        "Singles : ${artistPage.singles.size}"
-//    )
-//
-//    println(
-//        "Fans Also Like : ${artistPage.fansAlsoLike.size}"
-//    )
-//
-//    println(
-//        "Videos : ${artistPage.videos.size}"
-//    )
+    artists.take(5).forEach {
+        println(it)
+    }
 
-    // =========================================================
-    // ALBUM PAGE
-    // =========================================================
+//     =========================================================
+//     ARTIST PAGE
+//     =========================================================
+
+    val artistPage =
+        repository.artistPage(
+            "UCDxKh1gFWeYsqePvgVzmPoQ"
+        )
+
+    println(
+        "\n========== ARTIST PAGE =========="
+    )
+
+    println(artistPage)
+
+    println(
+        "Top Songs : ${artistPage.topSongs.size}"
+    )
+
+    // Changed or Updated
+    println(
+        "Top Songs Endpoint : ${artistPage.topSongsEndpoint}"
+    )
+
+    println(
+        "Albums : ${artistPage.albums.size}"
+    )
+
+    println(
+        "Singles : ${artistPage.singles.size}"
+    )
+
+    println(
+        "Fans Also Like : ${artistPage.fansAlsoLike.size}"
+    )
+
+    println(
+        "Videos : ${artistPage.videos.size}"
+    )
+
+    // Changed or Updated - Reuse artistPage instead of fetching it a second time
+    println(
+        "\n========== TOP SONGS (INITIAL) =========="
+    )
+
+    artistPage.topSongs.forEachIndexed { index, track ->
+        val artistNames = track.artists.joinToString(", ") { it.name }
+        println(
+            "${index + 1}. ${track.title} | $artistNames | ${track.plays} | ${track.album} | ${track.duration} | ${track.videoId}"
+        )
+    }
+
+    // Changed or Updated - Check and display the "Show all" result
+    println(
+        "\n========== ALL SONGS (SHOW ALL) =========="
+    )
+
+    val endpoint = artistPage.topSongsEndpoint
+
+    if (endpoint == null) {
+        println(
+            "No 'Show all' endpoint found (topSongsEndpoint is null)."
+        )
+    } else {
+        println(
+            "Fetching all songs -> browseId=${endpoint.browseId}, params=${endpoint.params}"
+        )
+
+        val allSongs =
+            repository.artistAllSongs(endpoint)
+
+        println(
+            "All Songs Count : ${allSongs.size}"
+        )
+
+        allSongs.forEachIndexed { index, track ->
+            val artistNames = track.artists.joinToString(", ") { it.name }
+            println(
+                "${index + 1}. ${track.title} | $artistNames | ${track.plays} | ${track.album} | ${track.duration} | ${track.videoId}"
+            )
+        }
+    }
+
+//     =========================================================
+//     ALBUM PAGE
+//     =========================================================
 
 //    val album =
 //        repository.album(
@@ -199,9 +245,9 @@ fun main() = runBlocking {
 //        album.songs.take(5)
 //    )
 
-    // =========================================================
-    // PLAYLIST PAGE
-    // =========================================================
+//     =========================================================
+//     PLAYLIST PAGE
+//     =========================================================
 
 //    val playlist =
 //        repository.playlist(
@@ -255,43 +301,38 @@ fun main() = runBlocking {
     // MOODS & GENRES LIST
     // =========================================================
 
-    val categories =
-        repository.moodsAndGenres()
-
-    println(
-        "Categories : ${categories.size}"
-    )
-
-    categories.forEach {
-
-        println()
-
-        println("===== ${it.title} =====")
-
-        println(
-            "Moods : ${it.moods.size}"
-        )
-
-        println(
-            it.moods.take(10)
-        )
-    }
+//    val categories =
+//        repository.moodsAndGenres()
+//
+//    println(
+//        "Categories : ${categories.size}"
+//    )
+//
+//    categories.forEach {
+//
+//        println()
+//
+//        println("===== ${it.title} =====")
+//
+//        println(
+//            "Moods : ${it.moods.size}"
+//        )
+//
+//        println(
+//            it.moods.take(10)
+//        )
+//    }
     // =========================================================
     // MOOD PAGE
     // =========================================================
 
-//    val moods =
-//        repository.moodsAndGenres()
+//    val moods = repository.moodsAndGenres()
 //
-//    val hindi =
-//        moods.first {
-//            it.title == "Hindi"
-//        }
+//    val hindiSection = moods.first { it.title == "Hindi" }
+//    val hindiMood = hindiSection.moods.firstOrNull()
+//        ?: error("No moods found under Hindi section")
 //
-//    val page =
-//        repository.moodPage(
-//            hindi
-//        )
+//    val page = repository.moodPage(hindiMood)
 //
 //    println(
 //        "\n========== MOOD PAGE =========="

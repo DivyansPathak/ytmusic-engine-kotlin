@@ -16,6 +16,7 @@ import network.InnerTubeClient
 import parser.album.AlbumPageParser
 import parser.artist.ArtistPageParser
 import parser.artist.ArtistParser
+import parser.artist.ArtistTopSongsParser
 import parser.charts.ChartPageParser
 import parser.explore.ExplorePageParser
 import parser.home.HomeFeedParser
@@ -72,6 +73,20 @@ class YoutubeMusicRepository(
         )
     }
 
+    suspend fun artistAllSongs(
+        endpoint: BrowseEndpoint
+    ): List<Track> {
+
+        val response =
+            client.browse(
+                browseId = endpoint.browseId,
+                params = endpoint.params
+            )
+
+        return ArtistTopSongsParser.parse(
+            response
+        )
+    }
     suspend fun album(
         albumId: String
     ): AlbumPage {

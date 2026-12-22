@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.DivyansPathak"
-version = "1.1.2" // Bumped to 1.0.5
+version = "1.2.0"
 
 repositories {
     mavenCentral()
@@ -43,7 +43,7 @@ publishing {
 
             groupId = "com.github.DivyansPathak"
             artifactId = "ytmusic-engine-kotlin"
-            version = "1.1.2"
+            version = project.version.toString()
         }
     }
 }

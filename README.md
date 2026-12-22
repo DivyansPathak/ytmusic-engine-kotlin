@@ -57,7 +57,7 @@ dependencies {
 }
 ```
 
-Replace `<latest-version>` with the version shown in the badge above (for example, `v1.0.5`).
+Replace `<latest-version>` with the version shown in the badge above (for example, `v1.2.0`).
 ---
 
 ## 🚀 Quick Start

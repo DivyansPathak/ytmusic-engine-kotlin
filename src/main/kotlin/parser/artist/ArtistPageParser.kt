@@ -1,5 +1,6 @@
 package parser.artist
 
+
 import kotlinx.serialization.json.JsonElement
 import model.ArtistPage
 
@@ -16,8 +17,8 @@ object ArtistPageParser {
                 artistId
             )
 
-        val songs =
-            ArtistTopSongsParser.parse(root)
+        val topSongsSection = // Changed or Updated
+            ArtistTopSongsParser.parseSection(root) // Changed or Updated
 
         val albums =
             ArtistAlbumsParser.parse(root)
@@ -33,7 +34,8 @@ object ArtistPageParser {
 
         return ArtistPage(
             header = header,
-            topSongs = songs,
+            topSongs = topSongsSection.songs, // Changed or Updated
+            topSongsEndpoint = topSongsSection.showAllEndpoint, // Changed or Updated
             albums = albums,
             singles = singles,
             fansAlsoLike = artistFansAlsoLike,
